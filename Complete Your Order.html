@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style365 | Checkout</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f5f6f8;
+            color: #222;
+            min-height: 100vh;
+            padding: 35px 15px;
+        }
+
+        /* Main Checkout Wrapper */
+
+        .checkout-page {
+            width: 100%;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* Back Button */
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 22px;
+            text-decoration: none;
+            color: #222;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            color: #e11d48;
+        }
+
+        /* Checkout Card */
+
+        .checkout-card {
+            background: #fff;
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.07);
+            border: 1px solid #eee;
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .checkout-header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .checkout-header h1 span {
+            color: #e11d48;
+        }
+
+        .checkout-header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Order Summary */
+
+        .order-summary {
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .order-summary h3 {
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .order-product {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-product img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .order-product-info {
+            flex: 1;
+        }
+
+        .order-product-info h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .order-product-info p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .order-product-price {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 18px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .order-total strong {
+            color: #e11d48;
+            font-size: 21px;
+        }
+
+        /* Form */
+
+        .checkout-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .checkout-form h3 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .checkout-form input,
+        .checkout-form textarea,
+        .checkout-form select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #e2e2e2;
+            border-radius: 10px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .checkout-form input:focus,
+        .checkout-form textarea:focus,
+        .checkout-form select:focus {
+            border-color: #e11d48;
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.08);
+        }
+
+        .checkout-form textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* Place Order Button */
+
+        .place-order-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            background: #e11d48;
+            color: #fff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .place-order-btn:hover {
+            background: #be123c;
+            transform: translateY(-2px);
+        }
+
+        .place-order-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* Message */
+
+        #checkoutMessage {
+            text-align: center;
+            font-size: 14px;
+            min-height: 20px;
+            margin-top: 5px;
+        }
+
+        /* Empty Cart */
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 55px;
+            color: #e11d48;
+        }
+
+        .empty-cart h2 {
+            margin: 15px 0;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            margin-top: 15px;
+            background: #e11d48;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+        }
+
+        /* Mobile Responsive */
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .checkout-card {
+                padding: 22px 16px;
+                border-radius: 16px;
+            }
+
+            .checkout-header h1 {
+                font-size: 25px;
+            }
+
+            .order-summary {
+                padding: 14px;
+            }
+
+            .order-product img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .order-product-info h4 {
+                font-size: 12px;
+            }
+
+            .order-product-price {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="checkout-page">
+
+    <a href="../stye365/index.html" class="back-btn">
+        <i class="bx bx-arrow-back"></i>
+        Back to Shopping
+    </a>
+
+    <div class="checkout-card">
+
+        <div class="checkout-header">
+            <h1>Complete Your <span>Order</span></h1>
+            <p>Fill in your details to complete your purchase.</p>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+
+            <h3><i class="bx bx-shopping-bag"></i> Your Order</h3>
+
+            <div id="orderProducts">
+                <!-- Products loaded from localStorage -->
+            </div>
+
+            <div class="order-total">
+                <span>Total Amount</span>
+                <strong id="checkoutTotal">Rs. 0</strong>
+            </div>
+
+        </div>
+
+        <!-- Customer Form -->
+        <form id="checkoutForm" class="checkout-form">
+
+            <h3>Customer Information</h3>
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Full Name"
+                autocomplete="name"
+                required>
+
+            <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Phone Number"
+                autocomplete="tel"
+                required>
+
+            <input
+                type="email"
+                id="customerEmail"
+                placeholder="Email Address"
+                autocomplete="email">
+
+            <input
+                type="text"
+                id="customerCity"
+                placeholder="City"
+                autocomplete="address-level2"
+                required>
+
+            <textarea
+                id="customerAddress"
+                placeholder="Complete Delivery Address"
+                autocomplete="street-address"
+                required></textarea>
+
+            <select id="paymentMethod" required>
+                <option value="">Select Payment Method</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+
+            <button type="submit" id="placeOrderBtn" class="place-order-btn">
+                Place Order
+            </button>
+
+            <p id="checkoutMessage" role="status"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+  
+    // Google Apps Script URL
+    const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbw8k_2jl0O9C0FOVki4kF-aVNiwY570_8cy2KwjTt-aZFIvyERc6TslYvYtbBNRMAN5/exec";
+
+    // Get cart from localStorage
+    function getCart() {
+        try {
+            return JSON.parse(localStorage.getItem("cart") || "[]");
+        } catch (error) {
+            console.error("Cart error:", error);
+            return [];
+        }
+    }
+
+    // Format price
+    function formatPrice(price) {
+        return Number(price || 0).toLocaleString("en-PK");
+    }
+
+    // Protect product names
+    function escapeHTML(value) {
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    // Display order summary
+    function loadOrderSummary() {
+        const cart = getCart();
+        const orderProducts = document.getElementById("orderProducts");
+        const totalElement = document.getElementById("checkoutTotal");
+        const placeOrderBtn = document.getElementById("placeOrderBtn");
+
+        if (!cart.length) {
+            orderProducts.innerHTML = `
+                <div class="empty-cart">
+                    <i class="bx bx-shopping-bag"></i>
+                    <h2>Your Cart is Empty</h2>
+                    <p>Please return to the shop and add products.</p>
+                    <a href="../stye365/index.html">Continue Shopping</a>
+                </div>
+            `;
+
+            totalElement.textContent = "Rs. 0";
+            placeOrderBtn.disabled = true;
+            return 0;
+        }
+
+        placeOrderBtn.disabled = false;
+
+        let total = 0;
+
+        orderProducts.innerHTML = cart.map(item => {
+            const price = Number(item.price) || 0;
+            const quantity = Number(item.quantity) || 1;
+            const itemTotal = price * quantity;
+
+            total += itemTotal;
+
+            return `
+                <div class="order-product">
+                    <img src="${item.image || ""}" alt="Product">
+
+                    <div class="order-product-info">
+                        <h4>${escapeHTML(item.name || "Product")}</h4>
+                        <p>Quantity: ${quantity} × Rs. ${formatPrice(price)}</p>
+                    </div>
+
+                    <div class="order-product-price">
+                Rs. ${formatPrice(itemTotal)}
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        totalElement.textContent = "Rs. " + formatPrice(total);
+
+        return total;
+    }
+
+    // Load order summary
+    loadOrderSummary();
+
+    // Checkout form
+    const checkoutForm = document.getElementById("checkoutForm");
+
+    checkoutForm.addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const cart = getCart();
+
+        if (!cart.length) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        const placeOrderBtn = document.getElementById("placeOrderBtn");
+        const checkoutMessage = document.getElementById("checkoutMessage");
+
+        // Prepare products
+        const items = cart.map(item => ({
+            name: item.name || "Product",
+            quantity: Number(item.quantity) || 1,
+            price: Number(item.price) || 0
+        }));
+
+        // Calculate total
+        const total = items.reduce((sum, item) => {
+            return sum + (item.price * item.quantity);
+        }, 0);
+
+        // Customer information
+        const orderData = {
+            customerName: document.getElementById("customerName").value.trim(),
+            customerPhone: document.getElementById("customerPhone").value.trim(),
+            customerEmail: document.getElementById("customerEmail").value.trim(),
+            city: document.getElementById("customerCity").value.trim(),
+            address: document.getElementById("customerAddress").value.trim(),
+            paymentMethod: document.getElementById("paymentMethod").value,
+            items: items,
+            total: total
+        };
+
+        placeOrderBtn.disabled = true;
+        placeOrderBtn.textContent = "Submitting Order...";
+        checkoutMessage.textContent = "";
+
+        try {
+            // Send order to Google Apps Script
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=UTF-8"
+                },
+                body: JSON.stringify(orderData)
+            });
+
+            // Reset the form
+            checkoutForm.reset();
+
+            // Clear shopping cart
+            localStorage.removeItem("cart");
+
+            // Hide checkout form and order summary
+            checkoutForm.style.display = "none";
+            document.querySelector(".order-summary").style.display = "none";
+            document.querySelector(".checkout-header").style.display = "none";
+
+            // Show success screen
+            const successScreen = document.createElement("div");
+            successScreen.className = "order-success";
+
+            successScreen.innerHTML = `
+                <div style="
+                    text-align:center;
+                    padding:40px 20px;
+                ">
+                    <div style="
+                        width:85px;
+                        height:85px;
+                        background:#dcfce7;
+                        color:#16a34a;
+                        border-radius:50%;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        margin:0 auto 20px;
+                        font-size:45px;
+                    ">
+                        <i class="bx bx-check"></i>
+                    </div>
+
+                    <h1 style="
+                        font-size:28px;
+                        color:#16a34a;
+                        margin-bottom:12px;
+                    ">
+                        Order Submitted Successfully!
+                    </h1>
+
+                    <p style="
+                        color:#666;
+                        line-height:1.8;
+                        margin-bottom:25px;
+                    ">
+                        Thank you for shopping with Style365.<br>
+                        Your order request has been submitted.<br>
+                        Our team will contact you shortly to confirm your order.
+                    </p>
+
+                    <a href="../stye365/index.html" style="
+                        display:inline-block;
+                        background:#e11d48;
+                        color:white;
+                        padding:14px 25px;
+                        border-radius:10px;
+                        text-decoration:none;
+                        font-weight:700;
+                    ">
+                        <i class="bx bx-shopping-bag"></i>
+                        Continue Shopping
+                    </a>
+                </div>
+            `;
+
+            document.querySelector(".checkout-card").appendChild(successScreen);
+
+        } catch (error) {
+            console.error("Checkout error:", error);
+
+            checkoutMessage.style.color = "#e11d48";
+            checkoutMessage.textContent =
+                "Unable to send your order. Please try again.";
+
+            placeOrderBtn.disabled = false;
+            placeOrderBtn.textContent = "Place Order";
+        }
+    });
+
+</script>
+
+
+</body>
+</html>

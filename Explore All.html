@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>New Arrivals | Style365 Modern Fashion & Apparel</title>
+  <link rel="stylesheet" href="css.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+</head>
+<body>
+
+<header class="header">
+
+  <a href="index.html" class="logo">
+    <img src="../stye365/images/logo1234.PNG" alt="Style365 Logo">
+  </a>
+
+  <ul class="navmenu" id="navmenu">
+    <li><a href="html.html">Home</a></li>
+    <li><a href="#new-arrivals" class="active">New Arrivals</a></li>
+    <li><a href="#bestsellers">Bestsellers</a></li>
+    <li><a href="#top-picks">Top Picks</a></li>
+  </ul>
+
+  <div class="nav-icons">
+
+    <button class="icon-btn" id="search-btn" aria-label="Search">
+      <i class="bx bx-search"></i>
+    </button>
+
+    <button class="icon-btn" id="user-btn" aria-label="Account">
+      <i class="bx bx-user"></i>
+    </button>
+
+    <button class="icon-btn fav-trigger" id="fav-btn" aria-label="Favourites">
+      <i class="bx bx-heart"></i>
+      <span class="nav-badge" id="favBadge">0</span>
+    </button>
+
+    <button class="icon-btn cart-trigger" id="cart-btn" aria-label="Cart">
+      <i class="bx bx-shopping-bag"></i>
+      <span class="nav-badge" id="cartBadge">0</span>
+    </button>
+
+    <button class="icon-btn" id="menu-icon" aria-label="Menu">
+      <i class="bx bx-menu"></i>
+    </button>
+
+  </div>
+
+  <!-- Search -->
+  <form class="search-form" id="search-form">
+    <input type="search" id="search-box" placeholder="Search collections, jackets, sets...">
+    <button type="submit"><i class="bx bx-search"></i></button>
+  </form>
+
+  <!-- Favourites Drawer -->
+  <div class="fav-drawer" id="fav-drawer">
+    <div class="drawer-header">
+      <h3 id="favDrawerTitle">Favourites (0)</h3>
+      <button class="close-drawer" id="close-fav">
+        <i class="bx bx-x"></i>
+      </button>
+    </div>
+
+    <div class="fav-items" id="favItemsContainer">
+      <p class="empty-drawer-msg">No saved items yet.</p>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <div class="shopping-cart" id="shopping-cart">
+
+    <div class="drawer-header">
+      <h3 id="cartDrawerTitle">Your Bag (0)</h3>
+      <button class="close-drawer" id="close-cart">
+        <i class="bx bx-x"></i>
+      </button>
+    </div>
+
+    <div class="cart-items" id="cartItemsContainer">
+      <p class="empty-drawer-msg">Your bag is currently empty.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="total">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">Rs. 0</strong>
+      </div>
+
+      <a href="../stye365/Complete%20Your%20Order.html"
+         id="checkoutBtn"
+         class="btn btn-primary btn-full">
+         Proceed to Checkout
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Login Form -->
+  <form action="#" class="login-form" id="login-form">
+    <h3>Welcome <span>Back</span></h3>
+    <p class="form-subtitle">Sign in to access your wishlist and orders</p>
+
+    <input type="email" placeholder="Email address" class="input-box" required>
+    <input type="password" placeholder="Password" class="input-box" required>
+
+    <div class="form-links">
+      <a href="#">Forgot password?</a>
+    </div>
+
+    <input type="submit" value="Sign In" class="btn btn-primary btn-full">
+
+    <p class="register-prompt">
+      New here? <a href="#">Create an account</a>
+    </p>
+  </form>
+
+</header>
+
+<!-- HERO -->
+<section class="na-banner">
+  <div class="na-banner-content">
+
+    <nav class="na-breadcrumb">
+      <a href="../stye365/index.html">Home</a>
+      <span>/</span>
+      <span>New Arrivals</span>
+    </nav>
+
+    <span class="hero-badge">Season Drop 2026</span>
+
+    <h1>Explore All <span>New Arrivals</span></h1>
+
+    <p>
+      Fresh silhouettes, breathable linens, and coordinated seasonal ensembles
+      crafted for effortless everyday wear.
+    </p>
+
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog-section na-catalog" id="new-arrivals">
+
+  <div class="na-toolbar">
+
+    <div class="na-filter-tabs" id="naFilterTabs">
+
+      <button type="button" class="na-tab active" data-filter="all">All Pieces (9)</button>
+      <button type="button" class="na-tab" data-filter="outerwear">Outerwear</button>
+      <button type="button" class="na-tab" data-filter="couples">Couple Sets</button>
+      <button type="button" class="na-tab" data-filter="casual">Casual & Resort</button>
+      <button type="button" class="na-tab" data-filter="essentials">Essentials</button>
+
+    </div>
+
+    <div class="na-controls">
+      <span class="na-result-count" id="naResultCount">Showing 9 pieces</span>
+
+      <select id="naSortSelect" class="na-sort-select">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="three-col-grid" id="naProductGrid">
+
+    <!-- PRODUCT 1 -->
+    <div class="product-card"
+      data-category="outerwear"
+      data-rating="4.5"
+      data-title="Lightweight Spring Jacket"
+      data-price="8200"
+      data-img="../stye365/images/background-lady-jacket-hairstyle-spring.jpg">
+
+      <div class="product-image">
+        <img src="../stye365/images/background-lady-jacket-hairstyle-spring.jpg" alt="Lightweight Spring Jacket">
+        <span class="sale-badge badge-new">JUST IN</span>
+        <button class="wishlist-btn"><i class="bx bx-heart"></i></button>
+        <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+
+      <div class="product-info">
+        <span class="category">Spring Outerwear</span>
+        <h3>Lightweight Spring Jacket</h3>
+        <p class="product-description">Fresh seasonal outerwear with a relaxed and flattering drape.</p>
+        <div class="rating">★★★★★ <span>(27)</span></div>
+
+        <div class="product-bottom">
+          <div class="product-price">Rs. 8,200 <span>Rs. 10,000</span></div>
+          <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="product-card"
+      data-category="casual"
+      data-rating="5.0"
+      data-title="Azure Linen Shirt & Hat"
+      data-price="9900"
+      data-img="../stye365/images/close-up-portrait-amazing-stylish-couple-love-spending-romantic-holidays-european-city-pretty-blond-woman-hat-casual-dress-smiling-looking-her-handsome-man-with-beard.jpg">
+
+      <div class="product-image">
+        <img src="../stye365/images/close-up-portrait-amazing-stylish-couple-love-spending-romantic-holidays-european-city-pretty-blond-woman-hat-casual-dress-smiling-looking-her-handsome-man-with-beard.jpg" alt="Azure Linen Shirt & Hat">
+        <span class="sale-badge badge-new">NEW IN</span>
+        <button class="wishlist-btn"><i class="bx bx-heart"></i></button>
+        <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+
+      <div class="product-info">
+        <span class="category">Resort & Casual</span>
+        <h3>Azure Linen Shirt & Hat</h3>
+        <p class="product-description">An airy combination of relaxed resort tailoring and classic accessories.</p>
+        <div class="rating">★★★★★ <span>(29)</span></div>
+
+        <div class="product-bottom">
+          <div class="product-price">Rs. 9,900 <span>Rs. 12,500</span></div>
+          <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 3 -->
+    <div class="product-card"
+      data-category="couples"
+      data-rating="4.7"
+      data-title="Voyager Matching Duo"
+      data-price="9900"
+      data-img="../stye365/images/medium-shot-cute-couple-traveling.jpg">
+
+      <div class="product-image">
+        <img src="../stye365/images/medium-shot-cute-couple-traveling.jpg" alt="Voyager Matching Duo">
+        <span class="sale-badge badge-new">NEW IN</span>
+        <button class="wishlist-btn"><i class="bx bx-heart"></i></button>
+        <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+
+      <div class="product-info">
+        <span class="category">Couple Sets</span>
+        <h3>Voyager Matching Duo</h3>
+        <p class="product-description">Wrinkle-resistant breathable cotton sets built for weekend getaways.</p>
+        <div class="rating">★★★★★ <span>(38)</span></div>
+
+        <div class="product-bottom">
+          <div class="product-price">Rs. 9,900 <span>Rs. 12,100</span></div>
+          <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 4 -->
+    <div class="product-card"
+      data-category="casual"
+      data-rating="4.9"
+      data-title="Blush Satin Midi Dress"
+      data-price="7800"
+      data-img="../stye365/images/girl-hat-joyful-surprise-holds-hanger-with-shiny-dress-portrait-woman-time-shopping-pink-background.jpg">
+
+      <div class="product-image">
+        <img src="../stye365/images/girl-hat-joyful-surprise-holds-hanger-with-shiny-dress-portrait-woman-time-shopping-pink-background.jpg" alt="Blush Satin Midi Dress">
+        <span class="sale-badge badge-new">LIMITED DROP</span>
+        <button class="wishlist-btn"><i class="bx bx-heart"></i></button>
+        <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+
+      <div class="product-info">
+        <span class="category">Women's Edit</span>
+        <h3>Blush Satin Midi Dress</h3>
+        <p class="product-description">Fluid drape in a luminous rose finish made for daytime-to-dinner styling.</p>
+        <div class="rating">★★★★★ <span>(19)</span></div>
+
+        <div class="product-bottom">
+          <div class="product-price">Rs. 7,800 <span>Rs. 11,500</span></div>
+          <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 5 -->
+    <div class="product-card"
+      data-category="essentials"
+      data-rating="4.6"
+      data-title="Organic Combed Piqué Polo"
+      data-price="6800"
+      data-img="../stye365/images/portrait-handsome-smiling-stylish-young-man.jpg">
+
+      <div class="product-image">
+        <img src="../stye365/images/portrait-handsome-smiling-stylish-young-man.jpg" alt="Organic Combed Piqué Polo">
+        <span class="sale-badge badge-new">NEW COLOR</span>
+        <button class="wishlist-btn"><i class="bx bx-heart"></i></button>
+        <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+
+      <div class="product-info">
+        <span class="category">Men's Essentials</span>
+        <h3>Organic Combed Piqué Polo</h3>
+        <p class="product-description">Breathable honeycomb cotton weave with a structured collar that holds its shape.</p>
+        <div class="rating">★★★★★ <span>(24)</span></div>
+
+        <div class="product-bottom">
+          <div class="product-price">Rs. 6,800 <span>Rs. 9,000</span></div>
+          <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 6 -->
+    <div class="product-card"
+      data-category="couples"
+      data-rating="4.8"
+      data-title="Slate Minimalist Capsule Set"
+      data-price="9700"
+      data-img="../stye365/images/embracing-trendy-fashionable-couple-isolated-white-studio-background-caucasian-woman-man-posing-basic-minimal-stylish-clothes-concept-relations-fashion-beauty-love-copyspace.jpg">
+
+      <div class="product-image">
+        <img src="../stye365/images/embracing-trendy-fashionable-couple-isolated-white-studio-background-caucasian-woman-man-posing-basic-minimal-stylish-clothes-concept-relations-fashion-beauty-love-copyspace.jpg" alt="Slate Minimalist Capsule Set">
+        <span class="sale-badge badge-new">NEW IN</span>
+        <button class="wishlist-btn"><i class="bx bx-heart"></i></button>
+        <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+
+      <div class="product-info">
+        <span class="category">Couple Sets</span>
+        <h3>Slate Minimalist Capsule Set</h3>
+        <p class="product-description">Clean monochrome essentials engineered for all-day comfort and effortless pairing.</p>
+        <div class="rating">★★★★★ <span>(44)</span></div>
+
+        <div class="product-bottom">
+          <div class="product-price">Rs. 9,700 <span>Rs. 14,300</span></div>
+          <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 7 -->
+    <div class="product-card"
+      data-category="outerwear"
+      data-rating="4.4"
+      data-title="Cobalt Quilted Utility Jacket"
+      data-price="9500"
+      data-img="../stye365/images/young-woman-model-blue-winter-jacket.jpg">
+
+      <div class="product-image">
+        <img src="../stye365/images/young-woman-model-blue-winter-jacket.jpg" alt="Cobalt Quilted Utility Jacket">
+        <span class="sale-badge badge-new">NEW IN</span>
+        <button class="wishlist-btn"><i class="bx bx-heart"></i></button>
+        <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+
+      <div class="product-info">
+        <span class="category">Outerwear</span>
+        <h3>Cobalt Quilted Utility Jacket</h3>
+        <p class="product-description">Featherlight baffle stitching in a saturated cobalt hue for crisp evenings.</p>
+        <div class="rating">★★★★☆ <span>(31)</span></div>
+
+        <div class="product-bottom">
+          <div class="product-price">Rs. 9,500 <span>Rs. 12,300</span></div>
+          <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 8 -->
+    <div class="product-card"
+      data-category="outerwear"
+      data-rating="4.9"
+      data-title="Sandstone Tailored Duster"
+      data-price="11000"
+      data-img="../stye365/images/one-beauty-female-winter-fashion.jpg">
+
+      <div class="product-image">
+        <img src="../stye365/images/one-beauty-female-winter-fashion.jpg" alt="Sandstone Tailored Duster">
+        <span class="sale-badge badge-new">EDITOR'S PICK</span>
+        <button class="wishlist-btn"><i class="bx bx-heart"></i></button>
+        <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+
+      <div class="product-info">
+        <span class="category">Outerwear</span>
+        <h3>Sandstone Tailored Duster</h3>
+        <p class="product-description">Longline structured silhouette crafted from a breathable soft-touch weave.</p>
+        <div class="rating">★★★★★ <span>(52)</span></div>
+
+        <div class="product-bottom">
+          <div class="product-price">Rs. 11,000 <span>Rs. 15,500</span></div>
+          <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 9 -->
+    <div class="product-card"
+      data-category="essentials"
+      data-rating="4.7"
+      data-title="Espresso Streetwear Duo"
+      data-price="8900"
+      data-img="../stye365/images/trendy-couple-gloomy-city.jpg">
+
+      <div class="product-image">
+        <img src="../stye365/images/trendy-couple-gloomy-city.jpg" alt="Espresso Streetwear Duo">
+        <span class="sale-badge badge-new">NEW IN</span>
+        <button class="wishlist-btn"><i class="bx bx-heart"></i></button>
+        <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+
+      <div class="product-info">
+        <span class="category">Essentials</span>
+        <h3>Espresso Streetwear Duo</h3>
+        <p class="product-description">Rich earth-toned separates designed for relaxed city layering.</p>
+        <div class="rating">★★★★★ <span>(33)</span></div>
+
+        <div class="product-bottom">
+          <div class="product-price">Rs. 8,900 <span>Rs. 13,000</span></div>
+          <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="na-empty-state" id="naEmptyState" style="display:none;">
+    <i class="bx bx-search-alt"></i>
+    <h3>No matching new arrivals</h3>
+    <p>Try clearing your search or switching back to all pieces.</p>
+    <button type="button" class="btn btn-primary" id="naResetFiltersBtn">Show All New Arrivals</button>
+  </div>
+
+</section>
+
+<!-- CRAFT BANNER -->
+<section class="na-craft-banner">
+  <div class="na-craft-inner">
+    <div>
+      <span class="section-subtitle">Behind the Collection</span>
+      <h2>Crafted From Breathable Natural Fibers</h2>
+      <p>Every piece in our 2026 New Arrivals edit is woven with combed organic cottons, airy European linens, and soft-drape blends tested for all-day comfort.</p>
+    </div>
+
+    <a href="../stye365/index.html#new-arrivals" class="btn btn-primary">
+      Explore Our New Arrivals <i class="bx bx-right-arrow-alt"></i>
+    </a>
+  </div>
+</section>
+
+<!-- QUICK VIEW MODAL -->
+<div class="qv-backdrop" id="quickViewModal" aria-hidden="true" role="dialog" aria-modal="true">
+
+  <div class="qv-dialog">
+
+    <button type="button" class="qv-close" id="qvCloseBtn">
+      <i class="bx bx-x"></i>
+    </button>
+
+    <div class="qv-grid">
+
+      <div class="qv-image-wrap">
+        <img id="qvImage" src="" alt="">
+      </div>
+
+      <div class="qv-details">
+        <span class="qv-category" id="qvCategory"></span>
+        <h2 class="qv-title" id="qvTitle"></h2>
+        <div class="qv-rating" id="qvRating"></div>
+        <div class="qv-price-row" id="qvPrice"></div>
+        <p class="qv-description" id="qvDescription"></p>
+
+        <div class="qv-actions">
+          <button class="btn btn-primary qv-add-cart" id="qvAddCartBtn">
+            <i class="bx bx-shopping-bag"></i> Add to Cart
+          </button>
+
+          <button class="btn btn-outline-dark qv-add-wishlist" id="qvWishlistBtn">
+            <i class="bx bx-heart"></i> <span>Add to Wishlist</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <img src="../stye365/images/logo1234.PNG" alt="Style365 Logo">
+      <p>Main University Rd,<br>Karachi, Pakistan</p>
+      <p class="contact-detail"><i class="bx bx-phone"></i> 021-28764092</p>
+      <p class="contact-detail"><i class="bx bx-buildings"></i> Aligarh Institute of Technology</p>
+
+      <div class="social-icons">
+        <a href="#"><i class="bx bxl-facebook"></i></a>
+        <a href="#"><i class="bx bxl-instagram"></i></a>
+        <a href="#"><i class="bx bxl-twitter"></i></a>
+        <a href="#"><i class="bx bxl-youtube"></i></a>
+        <a href="#"><i class="bx bxl-linkedin"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">About Page</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#new-arrivals">New Arrivals</a></li>
+        <li><a href="#bestsellers">Bestsellers</a></li>
+        <li><a href="#top-picks">Top Picks for You</a></li>
+        <li><a href="#trending">Seasonal Discounts</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Fashion Journal</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+        <li><a href="#">Member Login</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-newsletter">
+      <h4>Stay in the Loop</h4>
+      <p>Subscribe to receive early access to new collections and exclusive member offers.</p>
+
+      <form class="newsletter-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit"><i class="bx bx-right-arrow-alt"></i></button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Style365. All Rights Reserved. Designed by Sulaiman Al-gailani.</p>
+  </div>
+
+</footer>
+
+<script src="..\stye365\javascript1.js"></script>
+
+</body>
+</html>

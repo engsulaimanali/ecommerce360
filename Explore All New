@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Arrivals | Style365 Modern Fashion & Apparel</title>
+  <link rel="stylesheet" href="css.css">
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Boxicons -->
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="header">
+    <a href="html.html" class="logo">
+      <img src="../stye365/images/logo1234.PNG" alt="Style365 Logo">
+    </a>
+
+    <ul class="navmenu" id="navmenu">
+      <li><a href="html.html">Home</a></li>
+      <li><a href="new-arrivals.html" class="active">New Arrivals</a></li>
+      <li><a href="html.html#bestsellers">Bestsellers</a></li>
+      <li><a href="html.html#top-picks">Top Picks</a></li>
+      <li><a href="../New folder/fibers.html">Fabrics</a></li>
+      <li><a href="about us html.html">About Us</a></li>
+    </ul>
+
+    <div class="nav-icons">
+      <button class="icon-btn" id="search-btn" aria-label="Search"><i class="bx bx-search"></i></button>
+      <button class="icon-btn" id="user-btn" aria-label="Account"><i class="bx bx-user"></i></button>
+
+      <button class="icon-btn fav-trigger" id="fav-btn" aria-label="Favourites">
+        <i class="bx bx-heart"></i>
+        <span class="nav-badge" id="favBadge">0</span>
+      </button>
+
+      <button class="icon-btn cart-trigger" id="cart-btn" aria-label="Cart">
+        <i class="bx bx-shopping-bag"></i>
+        <span class="nav-badge" id="cartBadge">0</span>
+      </button>
+
+      <button class="icon-btn" id="menu-icon" aria-label="Menu"><i class="bx bx-menu"></i></button>
+    </div>
+
+    <!-- Search Dropdown -->
+    <form class="search-form" id="search-form">
+      <input type="search" id="search-box" placeholder="Search new arrivals...">
+      <button type="submit" aria-label="Submit search"><i class="bx bx-search"></i></button>
+    </form>
+
+    <!-- Favourites Drawer -->
+    <div class="fav-drawer" id="fav-drawer">
+      <div class="drawer-header">
+        <h3 id="favDrawerTitle">Favourites (0)</h3>
+        <button class="close-drawer" id="close-fav" aria-label="Close favourites"><i class="bx bx-x"></i></button>
+      </div>
+      <div class="fav-items" id="favItemsContainer">
+        <p class="empty-drawer-msg">No saved items yet. Click the heart icon on any product to add it here.</p>
+      </div>
+    </div>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="shopping-cart" id="shopping-cart">
+      <div class="drawer-header">
+        <h3 id="cartDrawerTitle">Your Bag (0)</h3>
+        <button class="close-drawer" id="close-cart" aria-label="Close cart"><i class="bx bx-x"></i></button>
+      </div>
+      <div class="cart-items" id="cartItemsContainer">
+        <p class="empty-drawer-msg">Your bag is currently empty.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="total"><span>Subtotal</span> <strong id="cartSubtotal">$0.00</strong></div>
+        <a href="html.html#checkoutSection" class="btn btn-primary btn-full">Proceed to Checkout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO BANNER -->
+  <section class="na-banner">
+    <div class="na-banner-content">
+      <nav class="na-breadcrumb" aria-label="Breadcrumb">
+        <a href="html.html">Home</a>
+        <span>/</span>
+        <span>New Arrivals</span>
+      </nav>
+      <span class="hero-badge">Season Drop 2026</span>
+      <h1>Explore All <span>New Arrivals</span></h1>
+      <p>Fresh silhouettes, breathable linens, and coordinated seasonal ensembles crafted for effortless everyday wear.</p>
+    </div>
+  </section>
+
+  <!-- FILTER & SORT TOOLBAR -->
+  <section class="catalog-section na-catalog">
+    <div class="na-toolbar">
+      <div class="na-filter-tabs" id="naFilterTabs" role="tablist" aria-label="Filter new arrivals by category">
+        <button type="button" class="na-tab active" data-filter="all">All Pieces (9)</button>
+        <button type="button" class="na-tab" data-filter="outerwear">Outerwear</button>
+        <button type="button" class="na-tab" data-filter="couples">Couple Sets</button>
+        <button type="button" class="na-tab" data-filter="casual">Casual & Resort</button>
+        <button type="button" class="na-tab" data-filter="essentials">Essentials</button>
+      </div>
+
+      <div class="na-controls">
+        <span class="na-result-count" id="naResultCount">Showing 9 pieces</span>
+        <select id="naSortSelect" class="na-sort-select" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- NEW ARRIVALS GRID -->
+    <div class="three-col-grid" id="naProductGrid">
+
+      <!-- 1 -->
+      <div class="product-card" data-category="outerwear" data-rating="4.5" data-title="Lightweight Spring Jacket" data-price="82" data-img="../stye365/images/background-lady-jacket-hairstyle-spring.jpg">
+        <div class="product-image">
+          <img src="../stye365/images/background-lady-jacket-hairstyle-spring.jpg" alt="Lightweight Spring Jacket">
+          <span class="sale-badge badge-new">JUST IN</span>
+          <button class="wishlist-btn" aria-label="Add to favourites"><i class="bx bx-heart"></i></button>
+          <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+        </div>
+        <div class="product-info">
+          <span class="category">Spring Outerwear</span>
+          <h3>Lightweight Spring Jacket</h3>
+          <p class="product-description">Fresh seasonal outerwear with a relaxed and flattering drape.</p>
+          <div class="rating"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star-half"></i><span>(27)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">$82 <span>$100</span></div>
+            <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="product-card" data-category="casual" data-rating="5.0" data-title="Azure Linen Shirt & Hat" data-price="99" data-img="../stye365/images/close-up-portrait-amazing-stylish-couple-love-spending-romantic-holidays-european-city-pretty-blond-woman-hat-casual-dress-smiling-looking-her-handsome-man-with-beard.jpg">
+        <div class="product-image">
+          <img src="../stye365/images/close-up-portrait-amazing-stylish-couple-love-spending-romantic-holidays-european-city-pretty-blond-woman-hat-casual-dress-smiling-looking-her-handsome-man-with-beard.jpg" alt="Azure Linen Shirt & Hat">
+          <span class="sale-badge badge-new">NEW IN</span>
+          <button class="wishlist-btn" aria-label="Add to favourites"><i class="bx bx-heart"></i></button>
+          <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+        </div>
+        <div class="product-info">
+          <span class="category">Resort & Casual</span>
+          <h3>Azure Linen Shirt & Hat</h3>
+          <p class="product-description">An airy combination of relaxed resort tailoring and classic accessories.</p>
+          <div class="rating"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><span>(29)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">$99 <span>$125</span></div>
+            <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="product-card" data-category="couples" data-rating="4.7" data-title="Voyager Matching Duo" data-price="99" data-img="../stye365/images/medium-shot-cute-couple-traveling.jpg">
+        <div class="product-image">
+          <img src="../stye365/images/medium-shot-cute-couple-traveling.jpg" alt="Voyager Matching Duo">
+          <span class="sale-badge badge-new">NEW IN</span>
+          <button class="wishlist-btn" aria-label="Add to favourites"><i class="bx bx-heart"></i></button>
+          <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+        </div>
+        <div class="product-info">
+          <span class="category">Couple Sets</span>
+          <h3>Voyager Matching Duo</h3>
+          <p class="product-description">Wrinkle-resistant breathable cotton sets built for weekend getaways.</p>
+          <div class="rating"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star-half"></i><span>(38)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">$99 <span>$121</span></div>
+            <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="product-card" data-category="casual" data-rating="4.9" data-title="Blush Satin Midi Dress" data-price="78" data-img="../stye365/images/girl-hat-joyful-surprise-holds-hanger-with-shiny-dress-portrait-woman-time-shopping-pink-background.jpg">
+        <div class="product-image">
+          <img src="../stye365/images/girl-hat-joyful-surprise-holds-hanger-with-shiny-dress-portrait-woman-time-shopping-pink-background.jpg" alt="Blush Satin Midi Dress">
+          <span class="sale-badge badge-new">LIMITED DROP</span>
+          <button class="wishlist-btn" aria-label="Add to favourites"><i class="bx bx-heart"></i></button>
+          <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+        </div>
+        <div class="product-info">
+          <span class="category">Women's Edit</span>
+          <h3>Blush Satin Midi Dress</h3>
+          <p class="product-description">Fluid drape in a luminous rose finish made for daytime-to-dinner styling.</p>
+          <div class="rating"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><span>(19)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">$78 <span>$115</span></div>
+            <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="product-card" data-category="essentials" data-rating="4.6" data-title="Organic Combed Piqué Polo" data-price="68" data-img="../stye365/images/portrait-handsome-smiling-stylish-young-man.jpg">
+        <div class="product-image">
+          <img src="../stye365/images/portrait-handsome-smiling-stylish-young-man.jpg" alt="Organic Combed Piqué Polo">
+          <span class="sale-badge badge-new">NEW COLOR</span>
+          <button class="wishlist-btn" aria-label="Add to favourites"><i class="bx bx-heart"></i></button>
+          <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+        </div>
+        <div class="product-info">
+          <span class="category">Men's Essentials</span>
+          <h3>Organic Combed Piqué Polo</h3>
+          <p class="product-description">Breathable honeycomb cotton weave with a structured collar that holds its shape.</p>
+          <div class="rating"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star-half"></i><span>(24)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">$68 <span>$90</span></div>
+            <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="product-card" data-category="couples" data-rating="4.8" data-title="Slate Minimalist Capsule Set" data-price="97" data-img="../stye365/images/embracing-trendy-fashionable-couple-isolated-white-studio-background-caucasian-woman-man-posing-basic-minimal-stylish-clothes-concept-relations-fashion-beauty-love-copyspace.jpg">
+        <div class="product-image">
+          <img src="../stye365/images/embracing-trendy-fashionable-couple-isolated-white-studio-background-caucasian-woman-man-posing-basic-minimal-stylish-clothes-concept-relations-fashion-beauty-love-copyspace.jpg" alt="Slate Minimalist Capsule Set">
+          <span class="sale-badge badge-new">NEW IN</span>
+          <button class="wishlist-btn" aria-label="Add to favourites"><i class="bx bx-heart"></i></button>
+          <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+        </div>
+        <div class="product-info">
+          <span class="category">Couple Sets</span>
+          <h3>Slate Minimalist Capsule Set</h3>
+          <p class="product-description">Clean monochrome essentials engineered for all-day comfort and effortless pairing.</p>
+          <div class="rating"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><span>(44)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">$97 <span>$143</span></div>
+            <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="product-card" data-category="outerwear" data-rating="4.4" data-title="Cobalt Quilted Utility Jacket" data-price="95" data-img="../stye365/images/young-woman-model-blue-winter-jacket.jpg">
+        <div class="product-image">
+          <img src="../stye365/images/young-woman-model-blue-winter-jacket.jpg" alt="Cobalt Quilted Utility Jacket">
+          <span class="sale-badge badge-new">NEW IN</span>
+          <button class="wishlist-btn" aria-label="Add to favourites"><i class="bx bx-heart"></i></button>
+          <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+        </div>
+        <div class="product-info">
+          <span class="category">Outerwear</span>
+          <h3>Cobalt Quilted Utility Jacket</h3>
+          <p class="product-description">Featherlight baffle stitching in a saturated cobalt hue for crisp evenings.</p>
+          <div class="rating"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bx-star"></i><span>(31)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">$95 <span>$123</span></div>
+            <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="product-card" data-category="outerwear" data-rating="4.9" data-title="Sandstone Tailored Duster" data-price="110" data-img="../stye365/images/one-beauty-female-winter-fashion.jpg">
+        <div class="product-image">
+          <img src="../stye365/images/one-beauty-female-winter-fashion.jpg" alt="Sandstone Tailored Duster">
+          <span class="sale-badge badge-new">EDITOR'S PICK</span>
+          <button class="wishlist-btn" aria-label="Add to favourites"><i class="bx bx-heart"></i></button>
+          <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+        </div>
+        <div class="product-info">
+          <span class="category">Outerwear</span>
+          <h3>Sandstone Tailored Duster</h3>
+          <p class="product-description">Longline structured silhouette crafted from a breathable soft-touch weave.</p>
+          <div class="rating"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><span>(52)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">$110 <span>$155</span></div>
+            <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="product-card" data-category="essentials" data-rating="4.7" data-title="Espresso Streetwear Duo" data-price="89" data-img="../stye365/images/trendy-couple-gloomy-city.jpg">
+        <div class="product-image">
+          <img src="../stye365/images/trendy-couple-gloomy-city.jpg" alt="Espresso Streetwear Duo">
+          <span class="sale-badge badge-new">NEW IN</span>
+          <button class="wishlist-btn" aria-label="Add to favourites"><i class="bx bx-heart"></i></button>
+          <div class="image-overlay"><button class="quick-view-btn">Quick View</button></div>
+        </div>
+        <div class="product-info">
+          <span class="category">Essentials</span>
+          <h3>Espresso Streetwear Duo</h3>
+          <p class="product-description">Rich earth-toned separates designed for relaxed city layering.</p>
+          <div class="rating"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star-half"></i><span>(33)</span></div>
+          <div class="product-bottom">
+            <div class="product-price">$89 <span>$130</span></div>
+            <button class="add-cart-btn"><i class="bx bx-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="na-empty-state" id="naEmptyState" style="display:none;">
+      <i class="bx bx-search-alt"></i>
+      <h3>No matching new arrivals</h3>
+      <p>Try clearing your search or switching back to all pieces.</p>
+      <button type="button" class="btn btn-primary" id="naResetFiltersBtn">Show All New Arrivals</button>
+    </div>
+  </section>
+
+  <!-- FABRIC & CRAFTSMANSHIP CALLOUT -->
+  <section class="na-craft-banner">
+    <div class="na-craft-inner">
+      <div>
+        <span class="section-subtitle">Behind the Collection</span>
+        <h2>Crafted From Breathable Natural Fibers</h2>
+        <p>Every piece in our 2026 New Arrivals edit is woven with combed organic cottons, airy European linens, and soft-drape blends tested for all-day comfort.</p>
+      </div>
+      <a href="../New folder/fibers.html" class="btn btn-primary">Explore Our Fabrics <i class="bx bx-right-arrow-alt"></i></a>
+    </div>
+  </section>
+
+  <!-- Quick View Modal -->
+  <div class="qv-backdrop" id="quickViewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="qv-dialog">
+      <button type="button" class="qv-close" id="qvCloseBtn" aria-label="Close Quick View">
+        <i class="bx bx-x"></i>
+      </button>
+      <div class="qv-grid">
+        <div class="qv-image-wrap">
+          <img id="qvImage" src="" alt="">
+        </div>
+        <div class="qv-details">
+          <span class="qv-category" id="qvCategory"></span>
+          <h2 class="qv-title" id="qvTitle"></h2>
+          <div class="qv-rating" id="qvRating"></div>
+          <div class="qv-price-row" id="qvPrice"></div>
+          <p class="qv-description" id="qvDescription"></p>
+          <div class="qv-actions">
+            <button type="button" class="btn btn-primary qv-add-cart" id="qvAddCartBtn">
+              <i class="bx bx-shopping-bag"></i> Add to Cart
+            </button>
+            <button type="button" class="btn btn-outline-dark qv-add-wishlist" id="qvWishlistBtn">
+              <i class="bx bx-heart"></i> <span>Add to Wishlist</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Header Drawers & Mobile Menu ---
+      const searchForm = document.getElementById('search-form');
+      const searchBox = document.getElementById('search-box');
+      const favDrawer = document.getElementById('fav-drawer');
+      const shoppingCart = document.getElementById('shopping-cart');
+      const navMenu = document.getElementById('navmenu');
+
+      document.getElementById('search-btn')?.addEventListener('click', () => {
+        searchForm.classList.toggle('active');
+        searchBox?.focus();
+      });
+      document.getElementById('fav-btn')?.addEventListener('click', () => favDrawer.classList.add('active'));
+      document.getElementById('close-fav')?.addEventListener('click', () => favDrawer.classList.remove('active'));
+      document.getElementById('cart-btn')?.addEventListener('click', () => shoppingCart.classList.add('active'));
+      document.getElementById('close-cart')?.addEventListener('click', () => shoppingCart.classList.remove('active'));
+      document.getElementById('menu-icon')?.addEventListener('click', () => navMenu.classList.toggle('active'));
+
+      // --- Category Filter, Search & Sort ---
+      const grid = document.getElementById('naProductGrid');
+      const cards = Array.from(grid.querySelectorAll('.product-card'));
+      const tabs = document.querySelectorAll('.na-tab');
+      const sortSelect = document.getElementById('naSortSelect');
+      const resultCount = document.getElementById('naResultCount');
+      const emptyState = document.getElementById('naEmptyState');
+      const resetBtn = document.getElementById('naResetFiltersBtn');
+
+      let activeCategory = 'all';
+      let searchQuery = '';
+
+      function applyFilterAndSort() {
+        const sortBy = sortSelect.value;
+
+        const sorted = [...cards].sort((a, b) => {
+          if (sortBy === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+          if (sortBy === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
+          if (sortBy === 'rating') return Number(b.dataset.rating) - Number(a.dataset.rating);
+          return cards.indexOf(a) - cards.indexOf(b);
+        });
+
+        let visibleCount = 0;
+        sorted.forEach((card) => {
+          const matchesCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+          const haystack = `${card.dataset.title} ${card.textContent}`.toLowerCase();
+          const matchesSearch = !searchQuery || haystack.includes(searchQuery);
+
+          const isVisible = matchesCat && matchesSearch;
+          card.style.display = isVisible ? '' : 'none';
+          if (isVisible) visibleCount++;
+          grid.appendChild(card);
+        });
+
+        resultCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'piece' : 'pieces'}`;
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeCategory = tab.dataset.filter;
+          applyFilterAndSort();
+        });
+      });
+
+      sortSelect.addEventListener('change', applyFilterAndSort);
+
+      searchForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        searchQuery = searchBox.value.trim().toLowerCase();
+        applyFilterAndSort();
+      });
+
+      searchBox?.addEventListener('input', () => {
+        searchQuery = searchBox.value.trim().toLowerCase();
+        applyFilterAndSort();
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        activeCategory = 'all';
+        searchQuery = '';
+        if (searchBox) searchBox.value = '';
+        sortSelect.value = 'featured';
+        tabs.forEach((t) => t.classList.toggle('active', t.dataset.filter === 'all'));
+        applyFilterAndSort();
+      });
+
+      // --- Quick View Modal ---
+      const modal = document.getElementById('quickViewModal');
+      const closeBtn = document.getElementById('qvCloseBtn');
+      const qvImage = document.getElementById('qvImage');
+      const qvCategory = document.getElementById('qvCategory');
+      const qvTitle = document.getElementById('qvTitle');
+      const qvRating = document.getElementById('qvRating');
+      const qvPrice = document.getElementById('qvPrice');
+      const qvDescription = document.getElementById('qvDescription');
+      const qvAddCartBtn = document.getElementById('qvAddCartBtn');
+      const qvWishlistBtn = document.getElementById('qvWishlistBtn');
+      let activeCard = null;
+
+      function syncWishlistState(card) {
+        const wishBtn = card.querySelector('.wishlist-btn');
+        const isSaved = wishBtn?.classList.contains('active');
+        qvWishlistBtn.classList.toggle('active', Boolean(isSaved));
+        qvWishlistBtn.querySelector('span').textContent = isSaved ? 'In Wishlist' : 'Add to Wishlist';
+        qvWishlistBtn.querySelector('i').className = isSaved ? 'bx bxs-heart' : 'bx bx-heart';
+      }
+
+      document.addEventListener('click', (e) => {
+        const qvBtn = e.target.closest('.quick-view-btn');
+        if (qvBtn) {
+          const card = qvBtn.closest('.product-card');
+          if (!card) return;
+          activeCard = card;
+          qvImage.src = card.dataset.img;
+          qvImage.alt = card.dataset.title;
+          qvCategory.textContent = card.querySelector('.category')?.textContent || '';
+          qvTitle.textContent = card.dataset.title;
+          qvDescription.textContent = card.querySelector('.product-description')?.textContent || '';
+          qvRating.innerHTML = card.querySelector('.rating')?.innerHTML || '';
+          const oldPrice = card.querySelector('.product-price span')?.textContent || '';
+          qvPrice.innerHTML = oldPrice
+            ? `<span>$${card.dataset.price}</span><span class="qv-old-price">${oldPrice}</span>`
+            : `<span>$${card.dataset.price}</span>`;
+          syncWishlistState(card);
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        activeCard = null;
+      }
+
+      qvAddCartBtn.addEventListener('click', () => activeCard?.querySelector('.add-cart-btn')?.click());
+      qvWishlistBtn.addEventListener('click', () => {
+        if (!activeCard) return;
+        activeCard.querySelector('.wishlist-btn')?.click();
+        syncWishlistState(activeCard);
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+    });
+  </script>
+</body>
+</html>
